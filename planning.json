@@ -2,91 +2,91 @@
   {
     "id": "1202-0800-popcorn-cinema",
     "date": "2026-12-02T08:00",
-    "dossier": "posts/1202-0800-popcorn-cinema"
+    "dossier": "posts./1202-0800-popcorn-cinema"
   },
   {
     "id": "1202-1230-astuces-supermarche",
     "date": "2026-12-02T12:30",
-    "dossier": "posts/1202-1230-astuces-supermarche"
+    "dossier": "posts./1202-1230-astuces-supermarche"
   },
   {
     "id": "1202-1900-mars-pringles",
     "date": "2026-12-02T19:00",
-    "dossier": "posts/1202-1900-mars-pringles"
+    "dossier": "posts./1202-1900-mars-pringles"
   },
   {
     "id": "1203-0800-coca-pere-noel",
     "date": "2026-12-03T08:00",
-    "dossier": "posts/1203-0800-coca-pere-noel"
+    "dossier": "posts./1203-0800-coca-pere-noel"
   },
   {
     "id": "1203-1230-relais-entrecote",
     "date": "2026-12-03T12:30",
-    "dossier": "posts/1203-1230-relais-entrecote"
+    "dossier": "posts./1203-1230-relais-entrecote"
   },
   {
     "id": "1203-1900-kfc-noel-japon",
     "date": "2026-12-03T19:00",
-    "dossier": "posts/1203-1900-kfc-noel-japon"
+    "dossier": "posts./1203-1900-kfc-noel-japon"
   },
   {
     "id": "1204-0800-cacao-chocolat-noel",
     "date": "2026-12-04T08:00",
-    "dossier": "posts/1204-0800-cacao-chocolat-noel"
+    "dossier": "posts./1204-0800-cacao-chocolat-noel"
   },
   {
     "id": "1204-1230-gta6-fast-foods",
     "date": "2026-12-04T12:30",
-    "dossier": "posts/1204-1230-gta6-fast-foods"
+    "dossier": "posts./1204-1230-gta6-fast-foods"
   },
   {
     "id": "1204-1900-huitres-noel",
     "date": "2026-12-04T19:00",
-    "dossier": "posts/1204-1900-huitres-noel"
+    "dossier": "posts./1204-1900-huitres-noel"
   },
   {
     "id": "1205-0800-guide-michelin-pneus",
     "date": "2026-12-05T08:00",
-    "dossier": "posts/1205-0800-guide-michelin-pneus"
+    "dossier": "posts./1205-0800-guide-michelin-pneus"
   },
   {
     "id": "1205-1230-botin-plus-vieux-resto",
     "date": "2026-12-05T12:30",
-    "dossier": "posts/1205-1230-botin-plus-vieux-resto"
+    "dossier": "posts./1205-1230-botin-plus-vieux-resto"
   },
   {
     "id": "1205-1900-buches-palaces",
     "date": "2026-12-05T19:00",
-    "dossier": "posts/1205-1900-buches-palaces"
+    "dossier": "posts./1205-1900-buches-palaces"
   },
   {
     "id": "1206-0800-kinder-surprise-usa",
     "date": "2026-12-06T08:00",
-    "dossier": "posts/1206-0800-kinder-surprise-usa"
+    "dossier": "posts./1206-0800-kinder-surprise-usa"
   },
   {
     "id": "1206-1230-fenocchio-nice",
     "date": "2026-12-06T12:30",
-    "dossier": "posts/1206-1230-fenocchio-nice"
+    "dossier": "posts./1206-1230-fenocchio-nice"
   },
   {
     "id": "1206-1900-foie-gras",
     "date": "2026-12-06T19:00",
-    "dossier": "posts/1206-1900-foie-gras"
+    "dossier": "posts./1206-1900-foie-gras"
   },
   {
     "id": "1207-0800-toblerone-cervin",
     "date": "2026-12-07T08:00",
-    "dossier": "posts/1207-0800-toblerone-cervin"
+    "dossier": "posts./1207-0800-toblerone-cervin"
   },
   {
     "id": "1207-1230-panettone",
     "date": "2026-12-07T12:30",
-    "dossier": "posts/1207-1230-panettone"
+    "dossier": "posts./1207-1230-panettone"
   },
   {
     "id": "1207-1900-chocolat-dubai",
     "date": "2026-12-07T19:00",
-    "dossier": "posts/1207-1900-chocolat-dubai"
+    "dossier": "posts./1207-1900-chocolat-dubai"
   }
 ]
