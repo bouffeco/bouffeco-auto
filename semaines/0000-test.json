@@ -2,9 +2,9 @@
   "semaine": "test",
   "posts": [
     {
-      "id": "test-fabrique-page",
-      "photo": "https://unsplash.com/photos/a-bunch-of-croissants-that-are-sitting-on-a-table-5msGxboneMA",
-      "cover": "TEST PAGE UNSPLASH : *JAMAIS PUBLIÉ*",
+      "id": "test-fabrique-a",
+      "photo": "https://images.unsplash.com/photo-1565182363525-f95648bbeee0",
+      "cover": "TEST DE LA FABRIQUE : *JAMAIS PUBLIÉ*",
       "date": "2099-01-01T00:00",
       "slides": [
         [
@@ -20,9 +20,9 @@
       "legende": "Test, ne pas publier."
     },
     {
-      "id": "test-fabrique-image",
+      "id": "test-fabrique-b",
       "photo": "https://images.unsplash.com/photo-1527842891421-42eec6e703ea",
-      "cover": "TEST IMAGE UNSPLASH : *JAMAIS PUBLIÉ*",
+      "cover": "DEUXIÈME TEST : *JAMAIS PUBLIÉ*",
       "date": "2099-01-01T00:00",
       "slides": [
         [
