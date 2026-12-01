@@ -153,5 +153,15 @@
     "id": "14dec-19h00-papillotes-lyon",
     "date": "2026-12-14T19:00",
     "dossier": "posts./14dec-19h00-papillotes-lyon"
+  },
+  {
+    "id": "test-fabrique-a",
+    "date": "2099-01-01T00:00",
+    "dossier": "posts./test-fabrique-a"
+  },
+  {
+    "id": "test-fabrique-b",
+    "date": "2099-01-01T00:00",
+    "dossier": "posts./test-fabrique-b"
   }
 ]
