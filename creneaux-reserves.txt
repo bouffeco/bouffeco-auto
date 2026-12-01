@@ -1,0 +1,3 @@
+# Créneaux réservés par Alex (rien ne doit être programmé dessus)
+# Format : AAAA-MM-JJ HH:MM  description
+2026-12-13 19:00  collab @agentjaune
