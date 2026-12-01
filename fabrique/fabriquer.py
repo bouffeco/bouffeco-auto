@@ -68,7 +68,7 @@ def main():
     for fichier in sorted(glob.glob('semaines/*.json')):
         sem = json.load(open(fichier))
         for p in sem['posts']:
-            if p['id'] in connus:
+            if os.path.exists(f"{POSTS}/{p['id']}/01.jpg"):
                 continue
             assert 2 <= len(p['slides']) <= 8, f"{p['id']} : il faut entre 2 et 8 slides"
             D = f"{POSTS}/{p['id']}"; os.makedirs(D, exist_ok=True)
@@ -82,7 +82,8 @@ def main():
                 im.convert('RGB').save(f"{D}/{k:02d}.jpg", quality=88)
             open(f"{D}/legende.txt", 'w').write(p['legende'].strip() + "\n")
             open(f"{D}/photo.txt", 'w').write(u + "\n")
-            planning.append({'id': p['id'], 'date': p['date'], 'dossier': f"{D}"})
+            if p['id'] not in connus:
+                planning.append({'id': p['id'], 'date': p['date'], 'dossier': f"{D}"})
             connus.add(p['id']); faits.append(p['id'])
     planning.sort(key=lambda e: e['date'])
     json.dump(planning, open('planning.json', 'w'), indent=2, ensure_ascii=False)
