@@ -1,0 +1,39 @@
+name: Fabriquer les carrousels
+
+on:
+  push:
+    paths:
+      - "semaines/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publication
+  cancel-in-progress: false
+
+jobs:
+  fabriquer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Installer Pillow et les polices
+        run: |
+          pip install pillow
+          mkdir -p fabrique/fonts
+          curl -sSL -o fabrique/fonts/Anton-Regular.ttf https://raw.githubusercontent.com/google/fonts/main/ofl/anton/Anton-Regular.ttf
+          curl -sSL -o /tmp/inter.zip https://github.com/rsms/inter/releases/download/v4.0/Inter-4.0.zip
+          unzip -j -o /tmp/inter.zip "extras/otf/Inter-Medium.otf" "extras/otf/Inter-Bold.otf" -d fabrique/fonts
+          ls -la fabrique/fonts
+      - name: Fabriquer
+        run: python fabrique/fabriquer.py
+      - name: Enregistrer
+        run: |
+          git config user.name "bouffeco-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add "posts." planning.json
+          git diff --cached --quiet || (git commit -m "Carrousels fabriqués" && git pull --rebase && git push)
