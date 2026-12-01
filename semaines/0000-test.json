@@ -2,10 +2,28 @@
   "semaine": "test",
   "posts": [
     {
-      "id": "test-fabrique",
+      "id": "test-fabrique-page",
+      "photo": "https://unsplash.com/photos/a-bunch-of-croissants-that-are-sitting-on-a-table-5msGxboneMA",
+      "cover": "TEST PAGE UNSPLASH : *JAMAIS PUBLIÉ*",
       "date": "2099-01-01T00:00",
-      "q": "croissants pastry",
-      "cover": "TEST DE LA FABRIQUE : CE POST NE SERA *JAMAIS PUBLIÉ*",
+      "slides": [
+        [
+          "SLIDE 1",
+          "Texte de test pour vérifier le rendu."
+        ],
+        [
+          "SLIDE 2",
+          "Deuxième slide de test."
+        ]
+      ],
+      "outro": "Test de la *fabrique*.",
+      "legende": "Test, ne pas publier."
+    },
+    {
+      "id": "test-fabrique-image",
+      "photo": "https://images.unsplash.com/photo-1527842891421-42eec6e703ea",
+      "cover": "TEST IMAGE UNSPLASH : *JAMAIS PUBLIÉ*",
+      "date": "2099-01-01T00:00",
       "slides": [
         [
           "SLIDE 1",
