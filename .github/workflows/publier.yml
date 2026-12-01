@@ -1,0 +1,50 @@
+name: Publier sur Instagram
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"   # toutes les 15 min (GitHub peut avoir quelques minutes de retard)
+  workflow_dispatch:
+    inputs:
+      post_id:
+        description: "Publier tout de suite ce post (id du planning). Vide = posts à l'heure."
+        required: false
+      check:
+        description: "Juste tester la connexion Instagram (oui/non)"
+        required: false
+        default: "non"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publication
+  cancel-in-progress: false
+
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Tester la connexion
+        if: ${{ github.event.inputs.check == 'oui' }}
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+        run: python publish.py --check
+      - name: Publier les posts à l'heure
+        if: ${{ github.event.inputs.check != 'oui' }}
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          POST_ID: ${{ github.event.inputs.post_id }}
+        run: python publish.py
+      - name: Enregistrer les posts publiés
+        if: ${{ always() && github.event.inputs.check != 'oui' }}
+        run: |
+          git config user.name "bouffeco-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add published.json
+          git diff --cached --quiet || (git commit -m "Posts publiés" && git push)
