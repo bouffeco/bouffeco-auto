@@ -18,9 +18,16 @@ def fx(t):
 def get(url):
     return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60).read()
 
-def photo_url(p):
-    if p.get('photo'):
-        return p['photo'].split('?')[0]
+def photo(p):
+    """Renvoie (octets de l'image, lien). Champ 'photo' = lien d'une page unsplash.com/photos/...
+    ou d'une image images.unsplash.com. Sinon, recherche par mot-cle 'q'."""
+    lien = (p.get('photo') or '').strip()
+    if 'images.unsplash.com' in lien:
+        u = lien.split('?')[0]
+        return get(u + '?w=1080&h=940&fit=crop&crop=entropy&q=85'), u
+    if 'unsplash.com/photos/' in lien:
+        pid = lien.rstrip('/').split('/photos/')[1].split('/')[0].split('?')[0].split('-')[-1]
+        return get(f'https://unsplash.com/photos/{pid}/download?force=true&w=1600'), f'https://unsplash.com/photos/{pid}'
     q = p['q'].strip().replace(' ', '-')
     html = get('https://unsplash.com/s/photos/' + urllib.parse.quote(q) + '?license=free').decode('utf-8', 'ignore')
     ids = []
@@ -29,11 +36,12 @@ def photo_url(p):
             ids.append(m)
     if not ids:
         raise SystemExit(f"Aucune photo Unsplash trouvee pour « {p['q']} »")
-    return ids[int(p.get('choix', 0)) % len(ids)]
+    u = ids[int(p.get('choix', 0)) % len(ids)]
+    return get(u + '?w=1080&h=940&fit=crop&crop=entropy&q=85'), u
 
 def couverture(p, br):
-    u = photo_url(p)
-    ph = Image.open(io.BytesIO(get(u + '?w=1080&h=940&fit=crop&crop=entropy&q=85'))).convert('RGB')
+    data, u = photo(p)
+    ph = Image.open(io.BytesIO(data)).convert('RGB')
     ph = ImageOps_fit(ph)
     ov = cover(fx(p['cover']), br, '', True)
     b = Image.new('RGB', (W, H), BG); b.paste(ph, (0, 0)); b.paste(ov, (0, 0), ov)
