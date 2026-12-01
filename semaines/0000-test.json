@@ -1,0 +1,23 @@
+{
+  "semaine": "test",
+  "posts": [
+    {
+      "id": "test-fabrique",
+      "date": "2099-01-01T00:00",
+      "q": "croissants pastry",
+      "cover": "TEST DE LA FABRIQUE : CE POST NE SERA *JAMAIS PUBLIÉ*",
+      "slides": [
+        [
+          "SLIDE 1",
+          "Texte de test pour vérifier le rendu."
+        ],
+        [
+          "SLIDE 2",
+          "Deuxième slide de test."
+        ]
+      ],
+      "outro": "Test de la *fabrique*.",
+      "legende": "Test, ne pas publier."
+    }
+  ]
+}
