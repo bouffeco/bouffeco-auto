@@ -75,12 +75,12 @@ Chaque jour de la semaine (lundi → dimanche) à **14:00**, une story en deux i
 - `affirmation` : une phrase courte et surprenante sur le business ou l'histoire de la bouffe (90 caractères max), un passage `*en accent*`. Mélange les VRAI et les FAUX (environ 4 VRAI / 3 FAUX), et ne mets pas toujours la même réponse deux jours de suite.
 - `reponse` : `"VRAI"` ou `"FAUX"`, exactement.
 - `explication` : 2 phrases, 200 caractères max, avec une date, un chiffre ou un nom précis, et un passage `*en accent*`.
-- `q` : 1 ou 2 mots-clés **en anglais** pour la photo (ex. `"strawberries"`). La fabrique cherche elle-même une photo Unsplash ; sans photo, la story reste publiable.
+- `photo` : une photo Unsplash gratuite, trouvée **exactement comme pour les carrousels** (§ 5), au format `https://images.unsplash.com/photo-...` sans paramètres. Pas de mots-clés : Unsplash bloque la recherche automatique. Pas la même photo qu'un carrousel de la semaine.
 - Même exigence que pour les carrousels : **fait vérifié sur au moins deux sources**, pas de santé, pas de politique, aucun doublon avec `sujets-publies.txt`. Une story peut prolonger un carrousel de la même semaine, mais ne doit pas le répéter.
 - Ajoute chaque story à `sujets-publies.txt` sous la forme `Story : affirmation  [id]`.
 
 ## 6. Envoi à la fabrique
-1. Écris `semaines/AAAA-MM-JJ.json` (date du lundi) : `{"semaine": "AAAA-MM-JJ", "posts": [ {id, date, theme, photo, cover, slides, outro, legende}, ... ], "stories": [ {id, date, q, affirmation, reponse, explication}, ... ]}`. Vérifie que le JSON est valide.
+1. Écris `semaines/AAAA-MM-JJ.json` (date du lundi) : `{"semaine": "AAAA-MM-JJ", "posts": [ {id, date, theme, photo, cover, slides, outro, legende}, ... ], "stories": [ {id, date, photo, affirmation, reponse, explication}, ... ]}`. Vérifie que le JSON est valide.
 2. Ajoute les nouveaux titres à la fin de `sujets-publies.txt` (`Titre  [id]`).
 3. Commit (« Semaine du JJ mois ») et push sur `main`.
 4. Attends 3 à 5 minutes, puis vérifie que le workflow « Fabriquer les carrousels » a réussi et que `posts./<id>/01.jpg` existe pour chaque post, et `posts./<id>/02.jpg` pour chaque story (`git pull`). En cas d'échec, lis l'erreur, corrige le JSON (souvent une photo), et repousse.

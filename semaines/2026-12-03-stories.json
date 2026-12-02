@@ -5,7 +5,7 @@
     {
       "id": "03dec-14h00-story-ketchup-medicament",
       "date": "2026-12-03T14:00",
-      "q": "ketchup",
+      "photo": "https://images.unsplash.com/photo-1608736427500-c547edecc2b1",
       "affirmation": "Au XIXe siècle, le ketchup était vendu *comme médicament*.",
       "reponse": "VRAI",
       "explication": "En 1834, le médecin américain John Cook Bennett affirme que la tomate soigne la diarrhée et l'indigestion. Des « pilules de tomate » envahissent alors les pharmacies, *jusqu'aux années 1850*."
@@ -13,7 +13,7 @@
     {
       "id": "04dec-14h00-story-mms-soldats",
       "date": "2026-12-04T14:00",
-      "q": "chocolate candy",
+      "photo": "https://images.unsplash.com/photo-1603202902092-3eb7a76ecf5f",
       "affirmation": "Les M&M's ont été inventés *pour les soldats américains*.",
       "reponse": "VRAI",
       "explication": "Lancés en 1941 par Forrest Mars, ils ont une coque en sucre qui empêche le chocolat de fondre. Pendant la guerre, ils étaient vendus *uniquement à l'armée*."
@@ -21,7 +21,7 @@
     {
       "id": "05dec-14h00-story-big-mac-index",
       "date": "2026-12-05T14:00",
-      "q": "burger",
+      "photo": "https://images.unsplash.com/photo-1548946522-4a313e8972a4",
       "affirmation": "Des économistes comparent les monnaies grâce au prix *du Big Mac*.",
       "reponse": "VRAI",
       "explication": "C'est le « Big Mac Index », créé en 1986 par le magazine The Economist. Si le burger coûte bien plus cher dans un pays, *sa monnaie est sans doute surévaluée*."
@@ -29,7 +29,7 @@
     {
       "id": "06dec-14h00-story-fraise-baie",
       "date": "2026-12-06T14:00",
-      "q": "strawberries",
+      "photo": "https://images.unsplash.com/photo-1565032156168-0a22e5b8374f",
       "affirmation": "Pour les botanistes, la fraise est *une baie*.",
       "reponse": "FAUX",
       "explication": "La fraise vient d'une fleur à plusieurs ovaires : ce n'est pas une vraie baie. Les petits grains sur sa peau sont ses vrais fruits. Par contre, *la banane est bien une baie*."
@@ -37,7 +37,7 @@
     {
       "id": "07dec-14h00-story-coca-feuille",
       "date": "2026-12-07T14:00",
-      "q": "coca cola",
+      "photo": "https://images.unsplash.com/photo-1605087543794-0b26c57576aa",
       "affirmation": "À ses débuts, le Coca-Cola contenait *de la feuille de coca*.",
       "reponse": "VRAI",
       "explication": "Son nom vient de ses deux ingrédients d'origine : la feuille de coca et la noix de kola. La cocaïne a été retirée de la recette *vers 1903*."
