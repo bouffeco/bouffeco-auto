@@ -1,0 +1,24 @@
+name: Catalogue musique (outil)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  catalogue:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Télécharger le catalogue Incompetech
+        run: |
+          mkdir -p musique
+          curl -sSL -A "bouffeco-auto" -o musique/catalogue.json https://incompetech.com/music/royalty-free/pieces.json
+          python3 -c "import json;d=json.load(open('musique/catalogue.json'));print(len(d),'pistes')"
+      - name: Enregistrer
+        run: |
+          git config user.name "bouffeco-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add musique/catalogue.json
+          git diff --cached --quiet || (git commit -m "Catalogue musique" && git pull --rebase && git push)
