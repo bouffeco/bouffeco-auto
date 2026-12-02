@@ -6,6 +6,12 @@
     "type": "story"
   },
   {
+    "id": "03dec-17h00-reel-thon-record",
+    "date": "2026-12-03T17:00",
+    "dossier": "posts./03dec-17h00-reel-thon-record",
+    "type": "reel"
+  },
+  {
     "id": "1204-1230-gta6-fast-foods",
     "date": "2026-12-04T12:30",
     "dossier": "posts./1204-1230-gta6-fast-foods"
@@ -15,6 +21,12 @@
     "date": "2026-12-04T14:00",
     "dossier": "posts./04dec-14h00-story-mms-soldats",
     "type": "story"
+  },
+  {
+    "id": "04dec-17h00-reel-pizza-espace",
+    "date": "2026-12-04T17:00",
+    "dossier": "posts./04dec-17h00-reel-pizza-espace",
+    "type": "reel"
   },
   {
     "id": "1204-1900-huitres-noel",
@@ -38,6 +50,12 @@
     "type": "story"
   },
   {
+    "id": "05dec-17h00-reel-melons-yubari",
+    "date": "2026-12-05T17:00",
+    "dossier": "posts./05dec-17h00-reel-melons-yubari",
+    "type": "reel"
+  },
+  {
     "id": "1205-1900-buches-palaces",
     "date": "2026-12-05T19:00",
     "dossier": "posts./1205-1900-buches-palaces"
@@ -57,6 +75,12 @@
     "date": "2026-12-06T14:00",
     "dossier": "posts./06dec-14h00-story-fraise-baie",
     "type": "story"
+  },
+  {
+    "id": "06dec-17h00-reel-pringles-inventeur",
+    "date": "2026-12-06T17:00",
+    "dossier": "posts./06dec-17h00-reel-pringles-inventeur",
+    "type": "reel"
   },
   {
     "id": "1206-1900-foie-gras",
