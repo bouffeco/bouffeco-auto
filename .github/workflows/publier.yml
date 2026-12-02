@@ -40,7 +40,7 @@ jobs:
                 and timedelta(0) <= now - datetime.fromisoformat(p["date"]) <= timedelta(hours=12)]
           sys.exit(0 if du else 1)
           PY
-          then which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg); fi
+          then pip install -q imageio-ffmpeg; fi
       - name: Tester la connexion
         if: ${{ github.event.inputs.check == 'oui' }}
         env:

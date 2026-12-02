@@ -116,11 +116,20 @@ def musique_du_jour(jour):
     return chemin, credit
 
 
+def ffmpeg():
+    """ffmpeg du système, sinon celui fourni par le paquet imageio-ffmpeg (installé par le workflow)."""
+    import shutil
+    if shutil.which("ffmpeg"):
+        return "ffmpeg"
+    import imageio_ffmpeg
+    return imageio_ffmpeg.get_ffmpeg_exe()
+
+
 def monter_reel(folder, musique, sortie):
     """Assemble les images du Reel (reel.json) en une vidéo verticale avec léger zoom, fondus et musique."""
     plans = json.load(open(os.path.join(folder, "reel.json"), encoding="utf-8"))["plans"]
     fps = 30
-    cmd, filtres, total = ["ffmpeg", "-y", "-loglevel", "error"], [], 0.0
+    cmd, filtres, total = [ffmpeg(), "-y", "-loglevel", "error"], [], 0.0
     for i, p in enumerate(plans):
         duree = p["duree"] + (TRANSITION if i < len(plans) - 1 else 0)
         cmd += ["-loop", "1", "-framerate", str(fps), "-t", f"{duree:.2f}", "-i", os.path.join(folder, p["img"])]
