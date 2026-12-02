@@ -69,14 +69,24 @@ Sources : Source 1, Source 2, Source 3
   3. `WebFetch` de cette page en demandant l'URL exacte de l'image `https://images.unsplash.com/photo-...` ;
   4. mets cette URL **sans** les paramètres après `?`. Deux posts de la semaine ne doivent pas avoir la même photo.
 
+## 5 bis. La story « Vrai ou faux ? » de 14h00
+Chaque jour de la semaine (lundi → dimanche) à **14:00**, une story en deux images : la question, puis la réponse. Il en faut donc **7**, sauf sur un créneau de `creneaux-reserves.txt`.
+- `id` : `JJmmm-14h00-story-sujet-court` ; `date` : `AAAA-MM-JJT14:00`.
+- `affirmation` : une phrase courte et surprenante sur le business ou l'histoire de la bouffe (90 caractères max), un passage `*en accent*`. Mélange les VRAI et les FAUX (environ 4 VRAI / 3 FAUX), et ne mets pas toujours la même réponse deux jours de suite.
+- `reponse` : `"VRAI"` ou `"FAUX"`, exactement.
+- `explication` : 2 phrases, 200 caractères max, avec une date, un chiffre ou un nom précis, et un passage `*en accent*`.
+- `q` : 1 ou 2 mots-clés **en anglais** pour la photo (ex. `"strawberries"`). La fabrique cherche elle-même une photo Unsplash ; sans photo, la story reste publiable.
+- Même exigence que pour les carrousels : **fait vérifié sur au moins deux sources**, pas de santé, pas de politique, aucun doublon avec `sujets-publies.txt`. Une story peut prolonger un carrousel de la même semaine, mais ne doit pas le répéter.
+- Ajoute chaque story à `sujets-publies.txt` sous la forme `Story : affirmation  [id]`.
+
 ## 6. Envoi à la fabrique
-1. Écris `semaines/AAAA-MM-JJ.json` (date du lundi) : `{"semaine": "AAAA-MM-JJ", "posts": [ {id, date, theme, photo, cover, slides, outro, legende}, ... ]}`. Vérifie que le JSON est valide.
+1. Écris `semaines/AAAA-MM-JJ.json` (date du lundi) : `{"semaine": "AAAA-MM-JJ", "posts": [ {id, date, theme, photo, cover, slides, outro, legende}, ... ], "stories": [ {id, date, q, affirmation, reponse, explication}, ... ]}`. Vérifie que le JSON est valide.
 2. Ajoute les nouveaux titres à la fin de `sujets-publies.txt` (`Titre  [id]`).
 3. Commit (« Semaine du JJ mois ») et push sur `main`.
-4. Attends 3 à 5 minutes, puis vérifie que le workflow « Fabriquer les carrousels » a réussi et que `posts./<id>/01.jpg` existe pour chaque post (`git pull`). En cas d'échec, lis l'erreur, corrige le JSON (souvent une photo), et repousse.
+4. Attends 3 à 5 minutes, puis vérifie que le workflow « Fabriquer les carrousels » a réussi et que `posts./<id>/01.jpg` existe pour chaque post, et `posts./<id>/02.jpg` pour chaque story (`git pull`). En cas d'échec, lis l'erreur, corrige le JSON (souvent une photo), et repousse.
 
 ## 7. Message final à Alex (en français, court)
-- Le tableau de la semaine (jour × 08h00 / 12h30 / 19h00) avec les titres.
+- Le tableau de la semaine (jour × 08h00 / 12h30 / 14h00 story / 19h00) avec les titres.
 - Les créneaux laissés libres (réservés).
 - Le rappel : la musique s'ajoute dans l'appli juste après chaque publication (Modifier → Remplacer l'audio).
 - Tout problème rencontré.

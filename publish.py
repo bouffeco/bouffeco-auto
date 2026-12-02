@@ -45,6 +45,24 @@ def image_url(rel_path):
     return f"https://raw.githubusercontent.com/{repo}/{branch}/" + urllib.parse.quote(rel_path)
 
 
+def publish_story(post, deja):
+    """Publie chaque image du dossier comme une story, dans l'ordre (01 = question, 02 = réponse).
+    `deja` = ids des stories déjà publiées lors d'un essai précédent (pour ne jamais republier)."""
+    ig = os.environ["IG_USER_ID"]
+    folder = post["dossier"]
+    images = sorted(f for f in os.listdir(folder) if f.lower().endswith((".jpg", ".jpeg")))
+    if not images:
+        raise RuntimeError(f"Aucune image JPEG dans {folder}")
+    ids = list(deja)
+    for f in images[len(ids):]:
+        c = call("POST", f"{ig}/media", image_url=image_url(f"{folder}/{f}"), media_type="STORIES")["id"]
+        wait_ready(c)
+        ids.append(call("POST", f"{ig}/media_publish", creation_id=c)["id"])
+        deja[:] = ids
+        time.sleep(20)  # laisse la question passer avant la réponse
+    return ",".join(ids)
+
+
 def publish(post):
     ig = os.environ["IG_USER_ID"]
     folder = post["dossier"]
@@ -91,12 +109,20 @@ def main():
             print(f"IGNORÉ (trop en retard) : {pid} prévu {when:%d/%m %H:%M}")
             continue
         print(f"Publication de {pid} (prévu {when:%d/%m %H:%M})…")
+        partiel = list(done.get(f"{pid}#partiel", {}).get("ids", []))
         try:
-            media_id = publish(post)
-            done[pid] = {"media_id": media_id, "publie_le": now.isoformat(timespec="minutes")}
+            if post.get("type") == "story":
+                media_id = publish_story(post, partiel)
+                done.pop(f"{pid}#partiel", None)
+                done[pid] = {"type": "story", "story_ids": media_id, "publie_le": now.isoformat(timespec="minutes")}
+            else:
+                media_id = publish(post)
+                done[pid] = {"media_id": media_id, "publie_le": now.isoformat(timespec="minutes")}
             print(f"  ✅ publié, id {media_id}")
         except Exception as e:
             errors += 1
+            if partiel:  # une partie de la story est déjà en ligne : on retient où on en est
+                done[f"{pid}#partiel"] = {"ids": partiel}
             print(f"  ❌ {e}")
     json.dump(done, open("published.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
     if errors:

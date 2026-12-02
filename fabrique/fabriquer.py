@@ -4,6 +4,7 @@ import json, os, re, sys, glob, io, urllib.request, urllib.parse
 from PIL import Image, ImageDraw
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from moteur import *
+import stories
 
 POSTS = 'posts.'
 NB = ' '
@@ -85,6 +86,23 @@ def main():
             if p['id'] not in connus:
                 planning.append({'id': p['id'], 'date': p['date'], 'dossier': f"{D}"})
             connus.add(p['id']); faits.append(p['id'])
+        for s in sem.get('stories', []):
+            if os.path.exists(f"{POSTS}/{s['id']}/02.jpg"):
+                continue
+            assert s.get('reponse', '').strip().upper() in ('VRAI', 'FAUX'), f"{s['id']} : reponse doit être VRAI ou FAUX"
+            D = f"{POSTS}/{s['id']}"; os.makedirs(D, exist_ok=True)
+            data, u = (None, '')
+            if s.get('photo') or s.get('q'):
+                try:
+                    data, u = photo(s)
+                except Exception as e:  # une story sans photo reste publiable
+                    print(f"Photo introuvable pour {s['id']} ({e}) : story sans photo")
+            stories.question(fx(s['affirmation']), br, data).save(f"{D}/01.jpg", quality=90)
+            stories.reponse(s['reponse'], fx(s['explication']), br).save(f"{D}/02.jpg", quality=90)
+            open(f"{D}/photo.txt", 'w').write(u + "\n")
+            if s['id'] not in connus:
+                planning.append({'id': s['id'], 'date': s['date'], 'dossier': D, 'type': 'story'})
+            connus.add(s['id']); faits.append(s['id'])
     planning.sort(key=lambda e: e['date'])
     json.dump(planning, open('planning.json', 'w'), indent=2, ensure_ascii=False)
     open('planning.json', 'a').write("\n")
