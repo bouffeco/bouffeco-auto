@@ -86,7 +86,7 @@ Chaque jour de la semaine (lundi → dimanche) à **14:00**, une story en deux i
 4. Attends 3 à 5 minutes, puis vérifie que le workflow « Fabriquer les carrousels » a réussi et que `posts./<id>/01.jpg` existe pour chaque post, et `posts./<id>/02.jpg` pour chaque story (`git pull`). En cas d'échec, lis l'erreur, corrige le JSON (souvent une photo), et repousse.
 
 ## 7. Message final à Alex (en français, court)
-- Le tableau de la semaine (jour × 08h00 / 12h30 / 14h00 story / 19h00) avec les titres.
+- Le tableau de la semaine (jour × 08h00 / 12h30 / 14h00 story / 19h00) avec les titres. (Chaque carrousel est aussi relayé automatiquement en story 45 min après sa publication : tu n'as rien à faire pour ça.)
 - Les créneaux laissés libres (réservés).
 - Le rappel : la musique s'ajoute dans l'appli juste après chaque publication (Modifier → Remplacer l'audio).
 - Tout problème rencontré.

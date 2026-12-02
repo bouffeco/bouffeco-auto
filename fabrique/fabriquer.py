@@ -103,6 +103,13 @@ def main():
             if s['id'] not in connus:
                 planning.append({'id': s['id'], 'date': s['date'], 'dossier': D, 'type': 'story'})
             connus.add(s['id']); faits.append(s['id'])
+    # Story relais (« nouveau post ») pour chaque carrousel qui n'en a pas encore
+    for e in planning:
+        D = e['dossier']
+        if e.get('type') == 'story' or e['id'].startswith('test') or not os.path.exists(f"{D}/01.jpg") or os.path.exists(f"{D}/relais.jpg"):
+            continue
+        stories.relais(f"{D}/01.jpg", br).save(f"{D}/relais.jpg", quality=88)
+        faits.append(e['id'] + ' (relais)')
     planning.sort(key=lambda e: e['date'])
     json.dump(planning, open('planning.json', 'w'), indent=2, ensure_ascii=False)
     open('planning.json', 'a').write("\n")

@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - "semaines/**"
+      - "fabrique/**"
   workflow_dispatch:
 
 permissions:

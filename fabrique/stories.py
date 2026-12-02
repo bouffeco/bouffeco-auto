@@ -52,3 +52,22 @@ def reponse(verdict, explication, br):
               start=62, minsize=38, lh=1.35)
     _pastille(d, SW / 2, 1540, br['follow'], br['acc'], 42)
     return im
+
+
+def relais(couverture_path, br):
+    """Story « nouveau post » : la couverture du carrousel en grand, pour renvoyer vers le profil."""
+    im = Image.new('RGB', (SW, SH), BG)
+    d = ImageDraw.Draw(im)
+    wordmark(d, SW / 2, 270, br, 56)
+    _pastille(d, SW / 2, 370, 'NOUVEAU POST', br['acc'], 44)
+    cov = Image.open(couverture_path).convert('RGB')
+    largeur = 840
+    cov = cov.resize((largeur, int(cov.height * largeur / cov.width)))
+    x, y = (SW - largeur) // 2, 480
+    cadre = Image.new('RGB', (largeur + 8, cov.height + 8), br['acc'])
+    im.paste(cadre, (x - 4, y - 4))
+    im.paste(cov, (x, y))
+    f = F(INTER_B, 40)
+    t = 'À LIRE SUR LE PROFIL  ›'
+    d.text(((SW - d.textlength(t, font=f)) / 2, y + cov.height + 40), t, font=f, fill=WHITE)
+    return im
