@@ -2,6 +2,8 @@
 
 Chaque dimanche matin, tu prépares **toute la semaine suivante** de @bouffeco (du lundi au dimanche), puis tu l'envoies à la fabrique de ce dépôt. Les images sont fabriquées par GitHub Actions et publiées automatiquement.
 
+> **Important — ce que tu prépares chaque dimanche** (même si ton message de lancement ne parle que des carrousels) : pour chaque jour de la semaine, les **3 carrousels** (08:00, 12:30, 19:00), la **story « Vrai ou faux ? » de 14:00** (§ 5 bis) et le **Reel de 17:00** (§ 5 ter). Un créneau déjà présent dans `planning.json` ou réservé dans `creneaux-reserves.txt` n'est pas touché ; tous les autres sont à remplir. Les relais en story et la musique des Reels sont automatiques.
+
 ## 1. Accès au dépôt
 - Dépôt : `bouffeco/bouffeco-auto` (branche `main`). Demande l'accès en écriture (`add_repo`, access `push`), clone-le et travaille dedans.
 - Si l'accès est refusé : n'invente pas d'autre méthode. Préviens Alex dans ton message final que le compte GitHub *bouffeco* doit être connecté à Claude (claude.ai → Réglages → Connecteurs → GitHub), et arrête-toi.
