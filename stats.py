@@ -85,8 +85,9 @@ def infos_planning():
     infos = {}
     for f in sorted(glob.glob("semaines/*.json")):
         try:
-            for p in json.load(open(f, encoding="utf-8")).get("posts", []):
-                infos[p["id"]] = {"titre": p.get("cover", "").replace("*", ""),
+            sem = json.load(open(f, encoding="utf-8"))
+            for p in sem.get("posts", []) + sem.get("reels", []):
+                infos[p["id"]] = {"titre": (p.get("cover") or p.get("accroche", "")).replace("*", ""),
                                   "theme": p.get("theme", ""), "date": p.get("date", "")}
         except (ValueError, KeyError):
             pass
@@ -166,6 +167,10 @@ def resume(rows, now, sans_droit):
         for r in notes:
             groupes[r["theme"] or "(thème non noté)"].append(r)
         L += ["## Par thème", ""] + tableau(sorted(groupes.items(), key=lambda kv: -(moyenne([r["score"] for r in kv[1]]) or 0)), "Thème") + [""]
+        groupes = defaultdict(list)
+        for r in notes:
+            groupes[{"CAROUSEL_ALBUM": "Carrousel", "VIDEO": "Reel"}.get(r["type"], r["type"] or "?")].append(r)
+        L += ["## Par format", ""] + tableau(sorted(groupes.items()), "Format") + [""]
         groupes = defaultdict(list)
         for r in notes:
             groupes[r["creneau"]].append(r)

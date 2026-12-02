@@ -3,7 +3,7 @@
 Lit planning.json, publie chaque post dont l'heure est passée et qui n'est pas
 encore dans published.json. Secrets attendus : IG_USER_ID, IG_TOKEN.
 """
-import json, os, re, sys, time, urllib.parse, urllib.request
+import json, os, re, subprocess, sys, tempfile, time, urllib.parse, urllib.request
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
@@ -30,15 +30,15 @@ def call(method, path, **params):
         raise RuntimeError(f"Erreur API {e.code} sur {path} : {body}") from None
 
 
-def wait_ready(container_id):
-    for _ in range(30):
+def wait_ready(container_id, essais=30):
+    for _ in range(essais):
         st = call("GET", container_id, fields="status_code").get("status_code")
         if st == "FINISHED":
             return
         if st in ("ERROR", "EXPIRED"):
             raise RuntimeError(f"Conteneur {container_id} en état {st}")
         time.sleep(5)
-    raise RuntimeError(f"Conteneur {container_id} pas prêt après 150 s")
+    raise RuntimeError(f"Conteneur {container_id} pas prêt après {essais * 5} s")
 
 
 def image_url(rel_path):
@@ -100,7 +100,78 @@ def publish(post):
     return call("POST", f"{ig}/media_publish", creation_id=c)["id"]
 
 
+# ---------- Reels ----------
+TRANSITION = 0.35  # fondu entre deux plans (s)
+
+
+def musique_du_jour(jour):
+    """Une piste différente chaque jour (rotation sur la liste), téléchargée depuis incompetech."""
+    conf = json.load(open("musique/pistes.json", encoding="utf-8"))
+    piste = conf["pistes"][jour.toordinal() % len(conf["pistes"])]
+    chemin = os.path.join(tempfile.gettempdir(), "musique.mp3")
+    req = urllib.request.Request(conf["url"] + urllib.parse.quote(piste["fichier"]), headers={"User-Agent": "bouffeco-auto"})
+    with urllib.request.urlopen(req, timeout=120) as r, open(chemin, "wb") as f:
+        f.write(r.read())
+    credit = f"🎵 « {piste['titre']} », Kevin MacLeod (incompetech.com), licence CC BY 4.0"
+    return chemin, credit
+
+
+def monter_reel(folder, musique, sortie):
+    """Assemble les images du Reel (reel.json) en une vidéo verticale avec léger zoom, fondus et musique."""
+    plans = json.load(open(os.path.join(folder, "reel.json"), encoding="utf-8"))["plans"]
+    fps = 30
+    cmd, filtres, total = ["ffmpeg", "-y", "-loglevel", "error"], [], 0.0
+    for i, p in enumerate(plans):
+        duree = p["duree"] + (TRANSITION if i < len(plans) - 1 else 0)
+        cmd += ["-loop", "1", "-framerate", str(fps), "-t", f"{duree:.2f}", "-i", os.path.join(folder, p["img"])]
+        n = int(duree * fps)
+        filtres.append(f"[{i}:v]scale=2160:3840,zoompan=z='1+0.06*on/{n}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"
+                       f":d={n}:s=1080x1920:fps={fps},setsar=1,format=yuv420p[v{i}]")
+    cmd += ["-i", musique]
+    courant, decalage = "[v0]", 0.0
+    for i in range(1, len(plans)):
+        decalage += plans[i - 1]["duree"]
+        filtres.append(f"{courant}[v{i}]xfade=transition=fade:duration={TRANSITION}:offset={decalage:.2f}[x{i}]")
+        courant = f"[x{i}]"
+    total = sum(p["duree"] for p in plans)
+    filtres.append(f"[{len(plans)}:a]atrim=0:{total:.2f},afade=t=in:d=0.3,afade=t=out:st={total - 1.2:.2f}:d=1.2,volume=0.9[a]")
+    cmd += ["-filter_complex", ";".join(filtres), "-map", courant, "-map", "[a]",
+            "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-r", str(fps),
+            "-c:a", "aac", "-b:a", "160k", "-t", f"{total:.2f}", "-movflags", "+faststart", sortie]
+    subprocess.run(cmd, check=True)
+    return total
+
+
+def publish_reel(post, jour):
+    ig = os.environ["IG_USER_ID"]
+    folder = post["dossier"]
+    musique, credit = musique_du_jour(jour)
+    video = os.path.join(tempfile.gettempdir(), "reel.mp4")
+    duree = monter_reel(folder, musique, video)
+    print(f"  vidéo montée : {duree:.1f} s, {os.path.getsize(video) // 1024} Ko, {credit}")
+    legende = open(os.path.join(folder, "legende.txt"), encoding="utf-8").read().strip() + "\n\n" + credit
+    c = call("POST", f"{ig}/media", media_type="REELS", upload_type="resumable", caption=legende, share_to_feed="true")
+    taille = os.path.getsize(video)
+    url = f"https://rupload.facebook.com/ig-api-upload/{API.rsplit('/', 1)[1]}/{c['id']}"
+    req = urllib.request.Request(url, data=open(video, "rb").read(), method="POST", headers={
+        "Authorization": f"OAuth {os.environ['IG_TOKEN']}", "offset": "0", "file_size": str(taille)})
+    try:
+        with urllib.request.urlopen(req, timeout=300) as r:
+            print("  envoi :", r.read().decode()[:200])
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f"Envoi de la vidéo refusé ({e.code}) : {e.read().decode(errors='replace')}") from None
+    wait_ready(c["id"], essais=120)  # jusqu'à 10 min de traitement chez Instagram
+    return call("POST", f"{ig}/media_publish", creation_id=c["id"])["id"]
+
+
 def main():
+    if "--montage" in sys.argv:  # test : monte la vidéo d'un Reel sans rien publier
+        pid = sys.argv[sys.argv.index("--montage") + 1]
+        post = next(p for p in json.load(open("planning.json", encoding="utf-8")) if p["id"] == pid)
+        musique, credit = musique_du_jour(datetime.now(TZ))
+        os.makedirs("tests", exist_ok=True)
+        print(f"{monter_reel(post['dossier'], musique, 'tests/' + pid + '.mp4'):.1f} s", credit)
+        return
     if "--check" in sys.argv:
         me = call("GET", os.environ["IG_USER_ID"], fields="username,followers_count")
         print("Connexion OK :", me)
@@ -126,7 +197,10 @@ def main():
         print(f"Publication de {pid} (prévu {when:%d/%m %H:%M})…")
         partiel = list(done.get(f"{pid}#partiel", {}).get("ids", []))
         try:
-            if post.get("type") == "story":
+            if post.get("type") == "reel":
+                media_id = publish_reel(post, now)
+                done[pid] = {"type": "reel", "media_id": media_id, "publie_le": now.isoformat(timespec="minutes")}
+            elif post.get("type") == "story":
                 media_id = publish_story(post, partiel)
                 done.pop(f"{pid}#partiel", None)
                 done[pid] = {"type": "story", "story_ids": media_id, "publie_le": now.isoformat(timespec="minutes")}
@@ -144,7 +218,7 @@ def main():
         for post in planning:
             pid = post["id"]
             info = done.get(pid)
-            if post.get("type") == "story" or not isinstance(info, dict) or "relais" in info or not info.get("media_id"):
+            if post.get("type") in ("story", "reel") or not isinstance(info, dict) or "relais" in info or not info.get("media_id"):
                 continue
             fichier = os.path.join(post["dossier"], "relais.jpg")
             publie = datetime.fromisoformat(info["publie_le"])

@@ -46,3 +46,7 @@ Story : Les M&M's ont été inventés pour les soldats américains  [04dec-14h00
 Story : Des économistes comparent les monnaies grâce au prix du Big Mac  [05dec-14h00-story-big-mac-index]
 Story : Pour les botanistes, la fraise est une baie  [06dec-14h00-story-fraise-baie]
 Story : À ses débuts, le Coca-Cola contenait de la feuille de coca  [07dec-14h00-story-coca-feuille]
+Reel choc : Ce thon s'est vendu 3 millions de dollars  [03dec-17h00-reel-thon-record]
+Reel choc : Pizza Hut a payé 1 million de dollars pour livrer une seule pizza  [04dec-17h00-reel-pizza-espace]
+Reel choc : Deux melons vendus 36 000 dollars  [05dec-17h00-reel-melons-yubari]
+Reel choc : L'inventeur de la boîte Pringles est enterré dedans  [06dec-17h00-reel-pringles-inventeur]

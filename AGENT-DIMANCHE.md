@@ -5,7 +5,7 @@ Chaque dimanche matin, tu prépares **toute la semaine suivante** de @bouffeco (
 ## 1. Accès au dépôt
 - Dépôt : `bouffeco/bouffeco-auto` (branche `main`). Demande l'accès en écriture (`add_repo`, access `push`), clone-le et travaille dedans.
 - Si l'accès est refusé : n'invente pas d'autre méthode. Préviens Alex dans ton message final que le compte GitHub *bouffeco* doit être connecté à Claude (claude.ai → Réglages → Connecteurs → GitHub), et arrête-toi.
-- Ne touche jamais aux secrets, à `publish.py`, à `stats.py`, à `fabrique/`, à `stats/` ni à `.github/`. Ne supprime aucun fichier.
+- Ne touche jamais aux secrets, à `publish.py`, à `stats.py`, à `fabrique/`, à `stats/`, à `musique/` ni à `.github/`. Ne supprime aucun fichier.
 
 ## 2. Ce qu'il faut lire d'abord
 - `stats/resume.md` : les résultats des posts déjà publiés, relevés chaque samedi soir (voir § 2 bis). **À lire en premier.**
@@ -79,14 +79,28 @@ Chaque jour de la semaine (lundi → dimanche) à **14:00**, une story en deux i
 - Même exigence que pour les carrousels : **fait vérifié sur au moins deux sources**, pas de santé, pas de politique, aucun doublon avec `sujets-publies.txt`. Une story peut prolonger un carrousel de la même semaine, mais ne doit pas le répéter.
 - Ajoute chaque story à `sujets-publies.txt` sous la forme `Story : affirmation  [id]`.
 
+## 5 ter. Le Reel de 17h00
+Chaque jour à **17:00**, un Reel. La vidéo et la musique (libre de droits, différente chaque jour) sont gérées automatiquement : tu écris seulement le contenu. On **alterne** deux formats :
+- **Lundi, mercredi, vendredi, dimanche → `"format": "choc"`** : un seul fait marquant, pensé pour être revu en boucle (~8 s).
+  - `photo` : photo Unsplash comme pour les carrousels (§ 5).
+  - `accroche` : 60 caractères max, un chiffre ou une phrase qui donne envie de rester, un passage `*en accent*`. Elle ne révèle pas tout.
+  - `revelation` : 2 phrases, 170 caractères max : le contexte qui explique l'accroche (date, lieu, nom), un passage `*en accent*`.
+  - Le sujet est **nouveau** (pas un carrousel ni une story déjà sortis) et vérifié sur au moins deux sources.
+- **Mardi, jeudi, samedi → `"format": "best-of"`** : un carrousel qui a bien marché, remonté en vidéo (~16 s).
+  - `source` : l'id d'un carrousel **déjà publié depuis au moins 7 jours**. Choisis dans `stats/posts.csv` les meilleurs scores (avec une portée correcte), et jamais deux fois le même (vérifie `sujets-publies.txt`). Tant qu'il n'y a pas assez de stats, prends les sujets qui te semblent les plus forts.
+  - `accroche` : une **nouvelle** accroche (pas le titre du carrousel), 60 caractères max, un passage `*en accent*`.
+  - `slides` : les 3 slides du carrousel à montrer, par numéro (ex. `[1, 3, 4]`) : les plus fortes, pas forcément les premières.
+- Pour les deux : `id` = `JJmmm-17h00-reel-sujet-court`, `date` = `AAAA-MM-JJT17:00`, `theme` (un des 7), et `legende` au même format que les carrousels (le crédit musique est ajouté tout seul à la fin, ne l'écris pas).
+- Ajoute chaque Reel à `sujets-publies.txt` : `Reel choc : accroche  [id]` ou `Reel best-of : [id] ← [source]`.
+
 ## 6. Envoi à la fabrique
-1. Écris `semaines/AAAA-MM-JJ.json` (date du lundi) : `{"semaine": "AAAA-MM-JJ", "posts": [ {id, date, theme, photo, cover, slides, outro, legende}, ... ], "stories": [ {id, date, photo, affirmation, reponse, explication}, ... ]}`. Vérifie que le JSON est valide.
+1. Écris `semaines/AAAA-MM-JJ.json` (date du lundi) : `{"semaine": "AAAA-MM-JJ", "posts": [ {id, date, theme, photo, cover, slides, outro, legende}, ... ], "stories": [ {id, date, photo, affirmation, reponse, explication}, ... ], "reels": [ {id, date, format, theme, …}, ... ]}`. Vérifie que le JSON est valide.
 2. Ajoute les nouveaux titres à la fin de `sujets-publies.txt` (`Titre  [id]`).
 3. Commit (« Semaine du JJ mois ») et push sur `main`.
-4. Attends 3 à 5 minutes, puis vérifie que le workflow « Fabriquer les carrousels » a réussi et que `posts./<id>/01.jpg` existe pour chaque post, et `posts./<id>/02.jpg` pour chaque story (`git pull`). En cas d'échec, lis l'erreur, corrige le JSON (souvent une photo), et repousse.
+4. Attends 3 à 5 minutes, puis vérifie que le workflow « Fabriquer les carrousels » a réussi et que `posts./<id>/01.jpg` existe pour chaque post, `posts./<id>/02.jpg` pour chaque story, et `posts./<id>/reel.json` pour chaque Reel (`git pull`). En cas d'échec, lis l'erreur, corrige le JSON (souvent une photo), et repousse.
 
 ## 7. Message final à Alex (en français, court)
-- Le tableau de la semaine (jour × 08h00 / 12h30 / 14h00 story / 19h00) avec les titres. (Chaque carrousel est aussi relayé automatiquement en story 45 min après sa publication : tu n'as rien à faire pour ça.)
+- Le tableau de la semaine (jour × 08h00 / 12h30 / 14h00 story / 17h00 Reel / 19h00) avec les titres. (Chaque carrousel est aussi relayé automatiquement en story 45 min après sa publication : tu n'as rien à faire pour ça.)
 - Les créneaux laissés libres (réservés).
 - Le rappel : la musique s'ajoute dans l'appli juste après chaque publication (Modifier → Remplacer l'audio).
 - Tout problème rencontré.

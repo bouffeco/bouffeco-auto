@@ -28,6 +28,19 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Préparer ffmpeg (seulement si un Reel est à publier)
+        run: |
+          if python3 - <<'PY'
+          import json, sys
+          from datetime import datetime, timedelta
+          from zoneinfo import ZoneInfo
+          now = datetime.now(ZoneInfo("Europe/Paris")).replace(tzinfo=None)
+          done = json.load(open("published.json"))
+          du = [p for p in json.load(open("planning.json")) if p.get("type") == "reel" and p["id"] not in done
+                and timedelta(0) <= now - datetime.fromisoformat(p["date"]) <= timedelta(hours=12)]
+          sys.exit(0 if du else 1)
+          PY
+          then which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg); fi
       - name: Tester la connexion
         if: ${{ github.event.inputs.check == 'oui' }}
         env:

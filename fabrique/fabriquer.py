@@ -4,7 +4,7 @@ import json, os, re, sys, glob, io, urllib.request, urllib.parse
 from PIL import Image, ImageDraw
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from moteur import *
-import stories
+import stories, reels
 
 POSTS = 'posts.'
 NB = ' '
@@ -103,10 +103,42 @@ def main():
             if s['id'] not in connus:
                 planning.append({'id': s['id'], 'date': s['date'], 'dossier': D, 'type': 'story'})
             connus.add(s['id']); faits.append(s['id'])
+    # Reels (images + plan de montage ; la vidéo est montée à la publication)
+    tous = {}
+    for fichier in sorted(glob.glob('semaines/*.json')):
+        for p in json.load(open(fichier)).get('posts', []):
+            tous[p['id']] = p
+    for fichier in sorted(glob.glob('semaines/*.json')):
+        for r in json.load(open(fichier)).get('reels', []):
+            D = f"{POSTS}/{r['id']}"
+            if os.path.exists(f"{D}/reel.json"):
+                continue
+            os.makedirs(D, exist_ok=True)
+            if r['format'] == 'choc':
+                data, u = photo(r)
+                plans = reels.choc(D, data, fx(r['accroche']), fx(r['revelation']), br)
+            elif r['format'] == 'best-of':
+                src = f"{POSTS}/{r['source']}"
+                assert os.path.exists(f"{src}/01.jpg"), f"{r['id']} : carrousel source {r['source']} introuvable"
+                lien = open(f"{src}/photo.txt").read().strip() if os.path.exists(f"{src}/photo.txt") else ''
+                data = None
+                if lien:
+                    try:
+                        data, u = photo({'photo': lien})
+                    except Exception as e:
+                        print(f"Photo introuvable pour {r['id']} ({e}) : couverture du carrousel utilisée")
+                plans = reels.best_of(D, {'dossier': src, 'post': tous.get(r['source'])}, fx(r['accroche']), data, br,
+                                      tuple(r.get('slides', (1, 2, 3))))
+            else:
+                raise SystemExit(f"{r['id']} : format inconnu {r['format']}")
+            reels.ecrire(D, plans, r['legende'])
+            if r['id'] not in connus:
+                planning.append({'id': r['id'], 'date': r['date'], 'dossier': D, 'type': 'reel'})
+            connus.add(r['id']); faits.append(r['id'] + ' (reel)')
     # Story relais (« nouveau post ») pour chaque carrousel qui n'en a pas encore
     for e in planning:
         D = e['dossier']
-        if e.get('type') == 'story' or e['id'].startswith('test') or not os.path.exists(f"{D}/01.jpg") or os.path.exists(f"{D}/relais.jpg"):
+        if e.get('type') in ('story', 'reel') or e['id'].startswith('test') or not os.path.exists(f"{D}/01.jpg") or os.path.exists(f"{D}/relais.jpg"):
             continue
         stories.relais(f"{D}/01.jpg", br).save(f"{D}/relais.jpg", quality=88)
         faits.append(e['id'] + ' (relais)')
