@@ -5,12 +5,26 @@ Chaque dimanche matin, tu prépares **toute la semaine suivante** de @bouffeco (
 ## 1. Accès au dépôt
 - Dépôt : `bouffeco/bouffeco-auto` (branche `main`). Demande l'accès en écriture (`add_repo`, access `push`), clone-le et travaille dedans.
 - Si l'accès est refusé : n'invente pas d'autre méthode. Préviens Alex dans ton message final que le compte GitHub *bouffeco* doit être connecté à Claude (claude.ai → Réglages → Connecteurs → GitHub), et arrête-toi.
-- Ne touche jamais aux secrets, à `publish.py`, à `fabrique/` ni à `.github/`. Ne supprime aucun fichier.
+- Ne touche jamais aux secrets, à `publish.py`, à `stats.py`, à `fabrique/`, à `stats/` ni à `.github/`. Ne supprime aucun fichier.
 
 ## 2. Ce qu'il faut lire d'abord
+- `stats/resume.md` : les résultats des posts déjà publiés, relevés chaque samedi soir (voir § 2 bis). **À lire en premier.**
 - `sujets-publies.txt` : tout ce qui est déjà sorti ou programmé. **Aucun doublon.**
 - `creneaux-reserves.txt` : créneaux qu'Alex garde pour lui (collabs…). **Ne programme rien dessus.**
 - `planning.json` : pour vérifier qu'aucun post n'existe déjà sur les créneaux de la semaine.
+
+## 2 bis. Faire plus de ce qui marche
+`stats/resume.md` classe les posts par **score** (réactions pour 100 personnes touchées, les enregistrements et partages comptent triple) et par **portée** (nombre de personnes touchées), puis fait des moyennes par thème, par créneau et par jour. Le détail post par post est dans `stats/posts.csv`.
+- **Si le résumé dit qu'il n'y a pas assez de posts comparables**, ou si le fichier n'existe pas : ignore cette section et garde la répartition du § 4.
+- **Sinon, avant de choisir les sujets :**
+  1. Regarde les 8 meilleurs posts et cherche ce qu'ils ont en commun : le thème, le type d'accroche (« X n'est pas Y », un chiffre choc, « interdit », « inventé par… »), les marques très connues, le lien avec la saison.
+  2. Répartis les 21 créneaux en fonction des thèmes : les **2 meilleurs thèmes** (score moyen, avec au moins 3 posts) prennent environ **la moitié** de la semaine ; les autres thèmes gardent **au moins 1 post chacun**, pour continuer à tester ; un thème qui reste dans le bas du classement deux semaines de suite passe à 1 post.
+  3. Écris les couvertures dans le style d'accroche des meilleurs posts, sans copier leur titre.
+  4. Fais des **suites** des 2 ou 3 meilleurs posts : même angle, autre marque ou autre pays (ex. si « le croissant est autrichien » marche, « la frite est belge… ou pas »). Jamais le même sujet deux fois (`sujets-publies.txt`).
+  5. Les meilleurs sujets vont aux créneaux qui ont la meilleure portée moyenne (tableau « Par créneau »).
+  6. Évite ce qui ressemble aux 5 moins bons posts (même thème et même type d'accroche).
+- Ne fonde jamais une décision sur un seul post ; il faut une tendance d'au moins 3 posts.
+- Dans ton message final, ajoute 3 lignes au maximum, en mots simples : ce qui a le mieux marché, ce que tu as changé cette semaine à cause de ça, et le thème que tu testes encore.
 
 ## 3. Le planning
 - 3 posts par jour : **08:00, 12:30, 19:00** (heure de Paris), du lundi au dimanche = 21 créneaux, moins les créneaux réservés.
@@ -26,7 +40,11 @@ Varie chaque semaine, environ :
 - histoires de marques, mythes démontés, marketing.
 Pas de politique, pas de santé/régime, pas d'alcool mis en avant de façon incitative, rien de diffamatoire. En cas de doute sur un chiffre, ne l'utilise pas.
 
+Chaque post appartient à **un seul** de ces thèmes. Écris-le exactement ainsi dans le champ `theme` (c'est ce qui permet de comparer les thèmes dans les stats) :
+`actu business` · `saison & fêtes` · `pays & cultures` · `concept de resto` · `histoire de marque` · `mythe démonté` · `coup marketing`
+
 ## 5. Le format de chaque post
+- `theme` : un des 7 thèmes ci-dessus, écrit à l'identique.
 - `cover` : titre en MAJUSCULES, accrocheur, 50 à 75 caractères, mots-clés en accent entre astérisques (`*COMME ÇA*`).
 - `slides` : 5 slides `["TITRE COURT EN MAJUSCULES", "phrase simple, tutoiement, 160 caractères max"]`. Une idée par slide, des faits précis (dates, chiffres, noms).
 - `outro` : une phrase qui conclut, avec un passage `*en accent*`.
@@ -52,7 +70,7 @@ Sources : Source 1, Source 2, Source 3
   4. mets cette URL **sans** les paramètres après `?`. Deux posts de la semaine ne doivent pas avoir la même photo.
 
 ## 6. Envoi à la fabrique
-1. Écris `semaines/AAAA-MM-JJ.json` (date du lundi) : `{"semaine": "AAAA-MM-JJ", "posts": [ {id, date, photo, cover, slides, outro, legende}, ... ]}`. Vérifie que le JSON est valide.
+1. Écris `semaines/AAAA-MM-JJ.json` (date du lundi) : `{"semaine": "AAAA-MM-JJ", "posts": [ {id, date, theme, photo, cover, slides, outro, legende}, ... ]}`. Vérifie que le JSON est valide.
 2. Ajoute les nouveaux titres à la fin de `sujets-publies.txt` (`Titre  [id]`).
 3. Commit (« Semaine du JJ mois ») et push sur `main`.
 4. Attends 3 à 5 minutes, puis vérifie que le workflow « Fabriquer les carrousels » a réussi et que `posts./<id>/01.jpg` existe pour chaque post (`git pull`). En cas d'échec, lis l'erreur, corrige le JSON (souvent une photo), et repousse.

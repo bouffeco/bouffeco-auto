@@ -1,0 +1,33 @@
+name: Relever les stats
+
+on:
+  schedule:
+    - cron: "17 22 * * 6"   # samedi 23h17 (Paris, hiver) : bien avant l'agent du dimanche à 5h47, même si GitHub a du retard
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publication
+  cancel-in-progress: false
+
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Relever les stats Instagram
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+        run: python stats.py
+      - name: Enregistrer
+        run: |
+          git config user.name "bouffeco-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add stats
+          git diff --cached --quiet || (git commit -m "Stats de la semaine" && git pull --rebase && git push)
