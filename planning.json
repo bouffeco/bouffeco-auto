@@ -1,8 +1,20 @@
 [
   {
+    "id": "03dec-14h00-story-ketchup-medicament",
+    "date": "2026-12-03T14:00",
+    "dossier": "posts./03dec-14h00-story-ketchup-medicament",
+    "type": "story"
+  },
+  {
     "id": "1204-1230-gta6-fast-foods",
     "date": "2026-12-04T12:30",
     "dossier": "posts./1204-1230-gta6-fast-foods"
+  },
+  {
+    "id": "04dec-14h00-story-mms-soldats",
+    "date": "2026-12-04T14:00",
+    "dossier": "posts./04dec-14h00-story-mms-soldats",
+    "type": "story"
   },
   {
     "id": "1204-1900-huitres-noel",
@@ -20,6 +32,12 @@
     "dossier": "posts./1205-1230-botin-plus-vieux-resto"
   },
   {
+    "id": "05dec-14h00-story-big-mac-index",
+    "date": "2026-12-05T14:00",
+    "dossier": "posts./05dec-14h00-story-big-mac-index",
+    "type": "story"
+  },
+  {
     "id": "1205-1900-buches-palaces",
     "date": "2026-12-05T19:00",
     "dossier": "posts./1205-1900-buches-palaces"
@@ -35,6 +53,12 @@
     "dossier": "posts./1206-1230-fenocchio-nice"
   },
   {
+    "id": "06dec-14h00-story-fraise-baie",
+    "date": "2026-12-06T14:00",
+    "dossier": "posts./06dec-14h00-story-fraise-baie",
+    "type": "story"
+  },
+  {
     "id": "1206-1900-foie-gras",
     "date": "2026-12-06T19:00",
     "dossier": "posts./1206-1900-foie-gras"
@@ -48,6 +72,12 @@
     "id": "1207-1230-panettone",
     "date": "2026-12-07T12:30",
     "dossier": "posts./1207-1230-panettone"
+  },
+  {
+    "id": "07dec-14h00-story-coca-feuille",
+    "date": "2026-12-07T14:00",
+    "dossier": "posts./07dec-14h00-story-coca-feuille",
+    "type": "story"
   },
   {
     "id": "1207-1900-chocolat-dubai",
