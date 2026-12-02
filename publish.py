@@ -161,7 +161,7 @@ def publish_reel(post, jour):
     legende = open(os.path.join(folder, "legende.txt"), encoding="utf-8").read().strip() + "\n\n" + credit
     c = call("POST", f"{ig}/media", media_type="REELS", upload_type="resumable", caption=legende, share_to_feed="true")
     taille = os.path.getsize(video)
-    url = f"https://rupload.facebook.com/ig-api-upload/{API.rsplit('/', 1)[1]}/{c['id']}"
+    url = c.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{API.rsplit('/', 1)[1]}/{c['id']}"
     req = urllib.request.Request(url, data=open(video, "rb").read(), method="POST", headers={
         "Authorization": f"OAuth {os.environ['IG_TOKEN']}", "offset": "0", "file_size": str(taille)})
     try:
