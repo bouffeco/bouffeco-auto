@@ -10,7 +10,21 @@ from moteur import F, ANTON, INTER_B, INTER_M, BG, GREY, WHITE, tokens, draw_ric
 SW, SH = 1080, 1920
 
 
-def _fond_photo(photo_bytes, sombre=0.55):
+def _fond_uni(br):
+    """Fond sans photo : noir avec un léger halo de la couleur Bouffeco."""
+    im = Image.new('RGB', (SW, SH), BG)
+    halo = Image.new('RGB', (SW, SH), br['acc'])
+    masque = Image.new('L', (SW, SH), 0)
+    d = ImageDraw.Draw(masque)
+    d.ellipse([-300, 500, SW + 300, 1700], fill=60)
+    masque = masque.filter(ImageFilter.GaussianBlur(220))
+    im.paste(halo, (0, 0), masque)
+    return im
+
+
+def _fond_photo(photo_bytes, sombre=0.55, br=None):
+    if not photo_bytes:
+        return _fond_uni(br)
     ph = ImageOps.fit(Image.open(io.BytesIO(photo_bytes)).convert('RGB'), (SW, SH))
     voile = Image.new('RGBA', (SW, SH), (0, 0, 0, 0))
     d = ImageDraw.Draw(voile)
@@ -30,12 +44,12 @@ def _pastille(d, cx, y, texte, couleur, taille=40):
 
 def choc(dossier, photo_bytes, accroche, revelation, br):
     """r01 = accroche, r02 = révélation (même photo, plus sombre)."""
-    im = _fond_photo(photo_bytes, 0.6)
+    im = _fond_photo(photo_bytes, 0.6, br)
     d = ImageDraw.Draw(im)
     wordmark(d, SW / 2, 270, br, 54)
     draw_rich(d, tokens(accroche), ANTON, 960, 700, 60, 760, br['acc'], start=150, minsize=70, maxlines=5, lh=1.04)
     im.save(f'{dossier}/r01.jpg', quality=90)
-    im = _fond_photo(photo_bytes, 0.82)
+    im = _fond_photo(photo_bytes, 0.82, br)
     d = ImageDraw.Draw(im)
     wordmark(d, SW / 2, 270, br, 54)
     draw_rich(d, tokens(revelation), ANTON, 960, 820, 60, 560, br['acc'], start=120, minsize=56, maxlines=7, lh=1.06)

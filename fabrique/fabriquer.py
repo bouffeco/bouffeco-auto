@@ -115,7 +115,12 @@ def main():
                 continue
             os.makedirs(D, exist_ok=True)
             if r['format'] == 'choc':
-                data, u = photo(r)
+                data = None
+                if r.get('photo'):
+                    try:
+                        data, u = photo(r)
+                    except Exception as e:  # un Reel sans photo reste publiable (fond uni)
+                        print(f"Photo introuvable pour {r['id']} ({e}) : fond uni")
                 plans = reels.choc(D, data, fx(r['accroche']), fx(r['revelation']), br)
             elif r['format'] == 'best-of':
                 src = f"{POSTS}/{r['source']}"
