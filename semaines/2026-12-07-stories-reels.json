@@ -5,6 +5,7 @@
     {
       "id": "08dec-14h00-story-chocolat-blanc",
       "date": "2026-12-08T14:00",
+      "photo": "https://images.unsplash.com/photo-1626062069152-7c50037de385",
       "affirmation": "Le chocolat blanc ne contient *pas de cacao*.",
       "reponse": "FAUX",
       "explication": "Il contient du *beurre de cacao*, la matière grasse de la fève. Ce qui lui manque, c'est la poudre de cacao, qui donne au chocolat noir sa couleur et son goût."
@@ -12,6 +13,7 @@
     {
       "id": "09dec-14h00-story-cacahuete",
       "date": "2026-12-09T14:00",
+      "photo": "https://images.unsplash.com/photo-1514894823022-4385068933e1",
       "affirmation": "La cacahuète n'est *pas une noix*.",
       "reponse": "VRAI",
       "explication": "C'est une légumineuse, de la même famille que les pois et les haricots. Elle mûrit *sous la terre* : en anglais, on l'appelle aussi groundnut."
@@ -19,6 +21,7 @@
     {
       "id": "10dec-14h00-story-carottes-orange",
       "date": "2026-12-10T14:00",
+      "photo": "https://images.unsplash.com/photo-1512310557339-4d41c55015f2",
       "affirmation": "Les carottes ont *toujours été orange*.",
       "reponse": "FAUX",
       "explication": "Les premières carottes cultivées étaient *violettes ou jaunes*. L'orange s'est imposé à partir du XVIIe siècle, grâce aux maraîchers hollandais."
@@ -26,6 +29,7 @@
     {
       "id": "11dec-14h00-story-wasabi-raifort",
       "date": "2026-12-11T14:00",
+      "photo": "https://images.unsplash.com/photo-1570780775848-bc1897788ce0",
       "affirmation": "Le wasabi de tes sushis, c'est presque toujours *du raifort*.",
       "reponse": "VRAI",
       "explication": "La plupart des pâtes vertes mélangent raifort, moutarde et colorant. Le vrai wasabi est rare et cher : *même au Japon*, beaucoup de restos servent l'imitation."
@@ -33,6 +37,7 @@
     {
       "id": "12dec-14h00-story-nutella-noisettes",
       "date": "2026-12-12T14:00",
+      "photo": "https://images.unsplash.com/photo-1543254077-8bd7c22afbf1",
       "affirmation": "Le Nutella contient *plus de noisettes que de sucre*.",
       "reponse": "FAUX",
       "explication": "Les noisettes ne font que *13 %* du pot. Le premier ingrédient, c'est le sucre : plus de la moitié de la recette."
@@ -40,6 +45,7 @@
     {
       "id": "13dec-14h00-story-tomate-fruit",
       "date": "2026-12-13T14:00",
+      "photo": "https://images.unsplash.com/photo-1467020323552-36f7bf0e30e6",
       "affirmation": "Pour les botanistes, la tomate est *un fruit*.",
       "reponse": "VRAI",
       "explication": "Elle naît d'une fleur et contient des graines : c'est un fruit. Mais en 1893, la Cour suprême américaine l'a classée *légume*… pour une histoire de taxes."
