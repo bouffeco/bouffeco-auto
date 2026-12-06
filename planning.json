@@ -104,6 +104,12 @@
     "type": "story"
   },
   {
+    "id": "07dec-17h00-reel-truffe-record",
+    "date": "2026-12-07T17:00",
+    "dossier": "posts./07dec-17h00-reel-truffe-record",
+    "type": "reel"
+  },
+  {
     "id": "1207-1900-chocolat-dubai",
     "date": "2026-12-07T19:00",
     "dossier": "posts./1207-1900-chocolat-dubai"
@@ -117,6 +123,18 @@
     "id": "08dec-12h30-dans-le-noir",
     "date": "2026-12-08T12:30",
     "dossier": "posts./08dec-12h30-dans-le-noir"
+  },
+  {
+    "id": "08dec-14h00-story-chocolat-blanc",
+    "date": "2026-12-08T14:00",
+    "dossier": "posts./08dec-14h00-story-chocolat-blanc",
+    "type": "story"
+  },
+  {
+    "id": "08dec-17h00-reel-bestof-huitres",
+    "date": "2026-12-08T17:00",
+    "dossier": "posts./08dec-17h00-reel-bestof-huitres",
+    "type": "reel"
   },
   {
     "id": "08dec-19h00-dom-perignon",
@@ -134,6 +152,18 @@
     "dossier": "posts./09dec-12h30-sushi-tapis-roulant"
   },
   {
+    "id": "09dec-14h00-story-cacahuete",
+    "date": "2026-12-09T14:00",
+    "dossier": "posts./09dec-14h00-story-cacahuete",
+    "type": "story"
+  },
+  {
+    "id": "09dec-17h00-reel-fromage-ane",
+    "date": "2026-12-09T17:00",
+    "dossier": "posts./09dec-17h00-reel-fromage-ane",
+    "type": "reel"
+  },
+  {
     "id": "09dec-19h00-ichiran-ramen-solo",
     "date": "2026-12-09T19:00",
     "dossier": "posts./09dec-19h00-ichiran-ramen-solo"
@@ -147,6 +177,18 @@
     "id": "10dec-12h30-whopper-detour",
     "date": "2026-12-10T12:30",
     "dossier": "posts./10dec-12h30-whopper-detour"
+  },
+  {
+    "id": "10dec-14h00-story-carottes-orange",
+    "date": "2026-12-10T14:00",
+    "dossier": "posts./10dec-14h00-story-carottes-orange",
+    "type": "story"
+  },
+  {
+    "id": "10dec-17h00-reel-bestof-michelin",
+    "date": "2026-12-10T17:00",
+    "dossier": "posts./10dec-17h00-reel-bestof-michelin",
+    "type": "reel"
   },
   {
     "id": "10dec-19h00-fortune-cookie",
@@ -164,6 +206,18 @@
     "dossier": "posts./11dec-12h30-dominos-pizza-nulle"
   },
   {
+    "id": "11dec-14h00-story-wasabi-raifort",
+    "date": "2026-12-11T14:00",
+    "dossier": "posts./11dec-14h00-story-wasabi-raifort",
+    "type": "story"
+  },
+  {
+    "id": "11dec-17h00-reel-kopi-luwak",
+    "date": "2026-12-11T17:00",
+    "dossier": "posts./11dec-17h00-reel-kopi-luwak",
+    "type": "reel"
+  },
+  {
     "id": "11dec-19h00-marche-noel-strasbourg",
     "date": "2026-12-11T19:00",
     "dossier": "posts./11dec-19h00-marche-noel-strasbourg"
@@ -179,6 +233,18 @@
     "dossier": "posts./12dec-12h30-doritos-disneyland"
   },
   {
+    "id": "12dec-14h00-story-nutella-noisettes",
+    "date": "2026-12-12T14:00",
+    "dossier": "posts./12dec-14h00-story-nutella-noisettes",
+    "type": "story"
+  },
+  {
+    "id": "12dec-17h00-reel-bestof-buches",
+    "date": "2026-12-12T17:00",
+    "dossier": "posts./12dec-17h00-reel-bestof-buches",
+    "type": "reel"
+  },
+  {
     "id": "12dec-19h00-dernier-mcdo-islande",
     "date": "2026-12-12T19:00",
     "dossier": "posts./12dec-19h00-dernier-mcdo-islande"
@@ -192,6 +258,18 @@
     "id": "13dec-12h30-journee-raclette",
     "date": "2026-12-13T12:30",
     "dossier": "posts./13dec-12h30-journee-raclette"
+  },
+  {
+    "id": "13dec-14h00-story-tomate-fruit",
+    "date": "2026-12-13T14:00",
+    "dossier": "posts./13dec-14h00-story-tomate-fruit",
+    "type": "story"
+  },
+  {
+    "id": "13dec-17h00-reel-coca-milliards",
+    "date": "2026-12-13T17:00",
+    "dossier": "posts./13dec-17h00-reel-coca-milliards",
+    "type": "reel"
   },
   {
     "id": "14dec-08h00-starbucks-gobelets-rouges",
