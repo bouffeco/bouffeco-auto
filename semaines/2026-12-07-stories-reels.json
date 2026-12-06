@@ -1,0 +1,123 @@
+{
+  "semaine": "2026-12-07",
+  "posts": [],
+  "stories": [
+    {
+      "id": "08dec-14h00-story-chocolat-blanc",
+      "date": "2026-12-08T14:00",
+      "photo": "https://unsplash.com/photos/kzwRmWVOjHo",
+      "affirmation": "Le chocolat blanc ne contient *pas de cacao*.",
+      "reponse": "FAUX",
+      "explication": "Il contient du *beurre de cacao*, la matière grasse de la fève. Ce qui lui manque, c'est la poudre de cacao, qui donne au chocolat noir sa couleur et son goût."
+    },
+    {
+      "id": "09dec-14h00-story-cacahuete",
+      "date": "2026-12-09T14:00",
+      "photo": "https://unsplash.com/photos/vTu0jZAsWX4",
+      "affirmation": "La cacahuète n'est *pas une noix*.",
+      "reponse": "VRAI",
+      "explication": "C'est une légumineuse, de la même famille que les pois et les haricots. Elle mûrit *sous la terre* : en anglais, on l'appelle aussi groundnut."
+    },
+    {
+      "id": "10dec-14h00-story-carottes-orange",
+      "date": "2026-12-10T14:00",
+      "photo": "https://unsplash.com/photos/hehUfVxG8Xk",
+      "affirmation": "Les carottes ont *toujours été orange*.",
+      "reponse": "FAUX",
+      "explication": "Les premières carottes cultivées étaient *violettes ou jaunes*. L'orange s'est imposé à partir du XVIIe siècle, grâce aux maraîchers hollandais."
+    },
+    {
+      "id": "11dec-14h00-story-wasabi-raifort",
+      "date": "2026-12-11T14:00",
+      "photo": "https://unsplash.com/photos/7BQC4h7wd9Y",
+      "affirmation": "Le wasabi de tes sushis, c'est presque toujours *du raifort*.",
+      "reponse": "VRAI",
+      "explication": "La plupart des pâtes vertes mélangent raifort, moutarde et colorant. Le vrai wasabi est rare et cher : *même au Japon*, beaucoup de restos servent l'imitation."
+    },
+    {
+      "id": "12dec-14h00-story-nutella-noisettes",
+      "date": "2026-12-12T14:00",
+      "photo": "https://unsplash.com/photos/lepLpzlHHi4",
+      "affirmation": "Le Nutella contient *plus de noisettes que de sucre*.",
+      "reponse": "FAUX",
+      "explication": "Les noisettes ne font que *13 %* du pot. Le premier ingrédient, c'est le sucre : plus de la moitié de la recette."
+    },
+    {
+      "id": "13dec-14h00-story-tomate-fruit",
+      "date": "2026-12-13T14:00",
+      "photo": "https://unsplash.com/photos/iASD5_HpTZc",
+      "affirmation": "Pour les botanistes, la tomate est *un fruit*.",
+      "reponse": "VRAI",
+      "explication": "Elle naît d'une fleur et contient des graines : c'est un fruit. Mais en 1893, la Cour suprême américaine l'a classée *légume*… pour une histoire de taxes."
+    }
+  ],
+  "reels": [
+    {
+      "id": "07dec-17h00-reel-truffe-record",
+      "date": "2026-12-07T17:00",
+      "format": "choc",
+      "theme": "actu business",
+      "photo": "https://unsplash.com/photos/FqIhSU2Plko",
+      "accroche": "Ce champignon s'est vendu *330 000 dollars*.",
+      "revelation": "Décembre 2007 : une truffe blanche d'Italie d'environ 1,5 kg part aux enchères à Macao. L'acheteur ? Stanley Ho, *le roi des casinos*.",
+      "legende": "Un champignon. 330 000 dollars. 🍄\n\nEn 2007, la plus grosse truffe blanche trouvée en Italie depuis un demi-siècle est vendue lors d'une enchère caritative organisée en même temps à Macao, Londres et Florence. Le casino de Stanley Ho l'a emporté, un record.\n\nTu y mettrais combien, toi ? 👇\n\nSources : Guinness World Records, Reuters, South China Morning Post\n\n#bouffeco #truffe #luxe #encheres #italie\n\n👉 Suis @bouffeco pour le business derrière ce que tu manges."
+    },
+    {
+      "id": "08dec-17h00-reel-bestof-huitres",
+      "date": "2026-12-08T17:00",
+      "format": "best-of",
+      "theme": "saison & fêtes",
+      "source": "1204-1900-huitres-noel",
+      "accroche": "Noël, c'est *la moitié des huîtres* de l'année.",
+      "legende": "Les fêtes, c'est le grand rush des huîtres en France. 🦪\n\nUne bonne partie de la production de l'année se vend en quelques semaines, entre Noël et le Nouvel An.\n\nTu en manges aux fêtes ? 👇\n\n📌 L'histoire complète en carrousel sur le profil.\n\n👉 Suis @bouffeco pour le business derrière ce que tu manges."
+    },
+    {
+      "id": "09dec-17h00-reel-fromage-ane",
+      "date": "2026-12-09T17:00",
+      "format": "choc",
+      "theme": "pays & cultures",
+      "photo": "https://unsplash.com/photos/VA7NdRPTQX8",
+      "accroche": "Ce fromage coûte *1 000 € le kilo*.",
+      "revelation": "Le pule est fait en Serbie avec du *lait d'ânesse*. Il en faut environ 25 litres pour 1 kg, et une ânesse n'en donne que 1,5 à 2 litres par jour.",
+      "legende": "Le fromage le plus cher du monde vient de Serbie. 🧀\n\nIl est produit dans une seule ferme, dans la réserve naturelle de Zasavica, avec du lait d'ânesse mélangé à un peu de lait de chèvre. Les ânesses se traient à la main et donnent très peu de lait : d'où le prix.\n\nTu goûterais ? 👇\n\nSources : Réserve de Zasavica (via N1), Euronews, Atlas Obscura\n\n#bouffeco #fromage #serbie #luxe #insolite\n\n👉 Suis @bouffeco pour le business derrière ce que tu manges."
+    },
+    {
+      "id": "10dec-17h00-reel-bestof-michelin",
+      "date": "2026-12-10T17:00",
+      "format": "best-of",
+      "theme": "histoire de marque",
+      "source": "1205-0800-guide-michelin-pneus",
+      "accroche": "Le guide des chefs étoilés a été créé *pour vendre des pneus*.",
+      "legende": "Le guide le plus respecté de la gastronomie… vient d'un fabricant de pneus. ⭐️\n\nAu départ, le but était simple : donner envie aux automobilistes de rouler plus, donc d'user plus de pneus.\n\nTu le savais ? 👇\n\n📌 L'histoire complète en carrousel sur le profil.\n\n👉 Suis @bouffeco pour le business derrière ce que tu manges."
+    },
+    {
+      "id": "11dec-17h00-reel-kopi-luwak",
+      "date": "2026-12-11T17:00",
+      "format": "choc",
+      "theme": "pays & cultures",
+      "photo": "https://unsplash.com/photos/MHM_al3KqIQ",
+      "accroche": "Ce café passe d'abord *par le ventre d'un animal*.",
+      "revelation": "Le kopi luwak, en Indonésie, est fait avec des grains mangés puis rejetés par la civette. Il se vend *jusqu'à 1 300 dollars le kilo*.",
+      "legende": "Un des cafés les plus chers du monde. ☕️\n\nLa civette mange les fruits du caféier, digère la pulpe et rejette les grains, qui sont ensuite lavés et torréfiés. Le succès a un revers : l'élevage de civettes en cage, très critiqué par les défenseurs des animaux.\n\nTu le boirais ? 👇\n\nSources : Wikipédia, The Jakarta Post, Mental Floss\n\n#bouffeco #cafe #indonesie #luxe #insolite\n\n👉 Suis @bouffeco pour le business derrière ce que tu manges."
+    },
+    {
+      "id": "12dec-17h00-reel-bestof-buches",
+      "date": "2026-12-12T17:00",
+      "format": "best-of",
+      "theme": "saison & fêtes",
+      "source": "1205-1900-buches-palaces",
+      "accroche": "Jusqu'à *290 € la bûche de Noël*.",
+      "legende": "Bienvenue dans le business des bûches des palaces parisiens. 🎄\n\nChaque année, les grands hôtels rivalisent de créations… et de prix.\n\nTu mettrais combien dans une bûche ? 👇\n\n📌 L'histoire complète en carrousel sur le profil.\n\n👉 Suis @bouffeco pour le business derrière ce que tu manges."
+    },
+    {
+      "id": "13dec-17h00-reel-coca-milliards",
+      "date": "2026-12-13T17:00",
+      "format": "choc",
+      "theme": "histoire de marque",
+      "photo": "https://unsplash.com/photos/O6LBVo8UT4o",
+      "accroche": "*2,2 milliards*. Chaque jour.",
+      "revelation": "C'est le nombre de boissons que la Coca-Cola Company sert chaque jour, dans plus de 200 pays. En 1886, la première année, il s'en vendait *environ 9 par jour*.",
+      "legende": "De 9 verres par jour à 2,2 milliards. 🥤\n\nEn 1886, le pharmacien John Pemberton sert le premier Coca-Cola à Atlanta. Aujourd'hui, l'entreprise compte plus de 200 marques (Fanta, Sprite, Minute Maid…) et des centaines de milliers d'employés avec ses embouteilleurs.\n\nTu en bois combien par semaine ? 👇\n\nSources : The Coca-Cola Company (site officiel et relations investisseurs)\n\n#bouffeco #cocacola #business #marques #histoire\n\n👉 Suis @bouffeco pour le business derrière ce que tu manges."
+    }
+  ]
+}
