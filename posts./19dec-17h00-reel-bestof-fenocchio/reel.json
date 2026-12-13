@@ -1,0 +1,24 @@
+{
+ "plans": [
+  {
+   "img": "r01.jpg",
+   "duree": 3.0
+  },
+  {
+   "img": "r02.jpg",
+   "duree": 3.6
+  },
+  {
+   "img": "r03.jpg",
+   "duree": 3.6
+  },
+  {
+   "img": "r04.jpg",
+   "duree": 3.6
+  },
+  {
+   "img": "r05.jpg",
+   "duree": 2.2
+  }
+ ]
+}
